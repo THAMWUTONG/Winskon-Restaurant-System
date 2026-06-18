@@ -1,0 +1,5 @@
+Cleaner ID: IT20-
+Item ID: IT20
+Item Name: Cleaning Gloves
+Description of Faulty Item: e
+

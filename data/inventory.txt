@@ -1,0 +1,5 @@
+001,Garlic,1,kg
+002,Chocolate,1,kg
+003,Chicken,12.0,kg
+004,egg,10,g
+005,Beef,17.0,kg

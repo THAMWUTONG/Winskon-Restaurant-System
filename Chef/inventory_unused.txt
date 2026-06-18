@@ -1,0 +1,26 @@
+Lettuce, 20 ,heads
+Tomato, 50 ,pieces
+Cheese, 5 ,kg
+Pickles, 10 ,jars
+Mayonnaise, 6 ,bottles
+Ketchup, 8 ,bottles
+Salt, 2 ,kg
+Black pepper, 500 ,grams
+Beef patty, 30 ,pieces
+Burger bun, 40 ,pieces
+Flour, 10 ,kg
+Yeast, 200 ,grams
+Olive oil, 3 ,liters
+Tomato sauce, 4 ,cans
+Potatoes, 15 ,kg
+Oil, 5 ,liters
+Vanilla ice cream, 8 ,tubs
+Whole milk, 10 ,liters
+Whipped cream, 12 ,cans
+Vanilla extract, 3 ,bottles
+Butter, 4 ,kg
+Cream cheese, 2 ,kg
+Sugar, 7 ,kg
+Egg, 60 ,pieces
+Vanilla, 100 ,grams
+pepper，300 ,grams

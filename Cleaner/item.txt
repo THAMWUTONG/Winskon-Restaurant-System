@@ -1,0 +1,20 @@
+IT01: Cloth
+IT02: Broom
+IT03: Bucket
+IT04: Mop
+IT05: Detergent
+IT06: Dustpan
+IT07: Sponge
+IT08: Vacuum Cleaner
+IT09: Gloves
+IT10: Cleaning Cloth
+IT11: Trash Bag
+IT12: Scrubbing Brush
+IT13: Floor Cleaner
+IT14: Glass Cleaner
+IT15: Air Freshener
+IT16: Disinfectant Spray
+IT17: Laundry Detergent
+IT18: Squeegee
+IT19: Dust Cloth
+IT20: Cleaning Gloves

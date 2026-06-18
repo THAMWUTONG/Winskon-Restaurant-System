@@ -1,0 +1,20 @@
+T01: Mop Floors
+T02: Dust Furniture
+T03: Clean Windows
+T04: Wash Dishes
+T05: Sanitize Doorknobs
+T06: Take Out Trash
+T07: Refill Toilet Paper
+T08: Clean Desks
+T09: Sweep Outdoor Area
+T10: Vacuum Carpets
+T11: Wipe Windows and Glass Doors
+T12: Organize Storage Room
+T13: Disinfect Light Switches
+T14: Restock Pantry Items
+T15: Clean Bathroom Mirrors
+T16: Empty Recycling Bins
+T17: Replace Trash Liners
+T18: Scrub Bathroom Floors
+T19: Wipe Down Elevators
+T20: Polish Stainless Steel Fixtures

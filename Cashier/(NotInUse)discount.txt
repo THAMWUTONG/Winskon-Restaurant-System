@@ -1,0 +1,69 @@
+001, Burger, Large, 18.00, 10.0, 16.20
+002, Burger, Small, 12.00, 0.0, 12.00
+003, Pizza, Large, 25.00, 0.0, 25.00
+004, Pizza, Small, 15.00, 1.50, 13.50
+005, Pasta, Large, 22.00, 2.20, 19.80
+006, Pasta, Small, 14.00, 1.40, 12.60
+007, Chicken Wings, Large, 16.00, 1.60, 14.40
+008, Chicken Wings, Small, 10.00, 1.00, 9.00
+009, Salad, Large, 12.00, 1.20, 10.80
+010, Salad, Small, 8.00, 0.80, 7.20
+011, Steak, Large, 30.00, 0.0, 30.00
+012, Steak, Small, 20.00, 2.00, 18.00
+013, Fish & Chips, Large, 24.00, 0, 24.00
+014, Fish & Chips, Small, 16.00, 100.0, 0.00
+015, Sandwich, Large, 14.00, 0.0, 14.00
+016, Sandwich, Small, 9.00, 0.90, 8.10
+017, Ribs, Large, 28.00, 2.80, 25.20
+018, Ribs, Small, 18.00, 1.80, 16.20
+019, Curry Rice, Large, 20.00, 2.00, 18.00
+020, Curry Rice, Small, 13.00, 1.30, 11.70
+021, Sushi Platter, Large, 25.00, 2.50, 22.50
+023, Ramen, Large, 22.00, 2.20, 19.80
+024, Ramen, Small, 14.00, 1.40, 12.60
+025, Grilled Salmon, Large, 32.00, 0.0, 32.00
+026, Grilled Salmon, Small, 21.00, 2.10, 18.90
+027, Paella, Large, 26.00, 2.60, 23.40
+028, Paella, Small, 17.00, 1.70, 15.30
+029, Burrito, Large, 20.00, 2.00, 18.00
+030, Burrito, Small, 13.00, 1.30, 11.70
+031, Fries, Large, 8.00, 0.80, 7.20
+032, Fries, Small, 5.00, 0.50, 4.50
+033, Onion Rings, Large, 10.00, 1.00, 9.00
+034, Onion Rings, Small, 6.00, 0.60, 5.40
+035, Garlic Bread, Large, 7.00, 0.70, 6.30
+036, Garlic Bread, Small, 4.00, 0.40, 3.60
+037, Coleslaw, Large, 5.00, 0.50, 4.50
+038, Coleslaw, Small, 3.00, 0.30, 2.70
+039, Mashed Potatoes, Large, 8.00, 0.80, 7.20
+040, Mashed Potatoes, Small, 5.00, 0.50, 4.50
+041, Corn on Cob, Large, 6.00, 0.60, 5.40
+042, Corn on Cob, Small, 4.00, 0.40, 3.60
+043, Garden Salad, Large, 8.00, 0.80, 7.20
+044, Garden Salad, Small, 5.00, 0.50, 4.50
+045, Bread Rolls, Large, 5.00, 0.50, 4.50
+046, Bread Rolls, Small, 3.00, 0.30, 2.70
+047, Soup, Large, 7.00, 0.70, 6.30
+048, Soup, Small, 4.50, 0.45, 4.05
+049, Nachos, Large, 10.00, 1.00, 9.00
+050, Nachos, Small, 6.00, 0.60, 5.40
+051, Soda, Large, 6.00, 0.60, 5.40
+052, Soda, Small, 3.50, 0.35, 3.15
+053, Coffee, Large, 8.00, 0.80, 7.20
+054, Coffee, Small, 5.00, 0.50, 4.50
+055, Milkshake, Large, 10.00, 1.00, 9.00
+056, Milkshake, Small, 6.00, 0.60, 5.40
+057, Smoothie, Large, 12.00, 1.20, 10.80
+058, Smoothie, Small, 7.00, 0.70, 6.30
+059, Juice, Large, 8.00, 0.80, 7.20
+060, Juice, Small, 5.00, 0.50, 4.50
+061, Ice Cream, Large, 7.00, 0.70, 6.30
+062, Ice Cream, Small, 4.00, 0.40, 3.60
+063, Cheesecake, Large, 10.00, 1.00, 9.00
+064, Cheesecake, Small, 6.00, 0.60, 5.40
+065, Brownie, Large, 8.00, 0.80, 7.20
+066, Brownie, Small, 5.00, 0.50, 4.50
+067, Fruit Salad, Large, 7.00, 0.70, 6.30
+068, Fruit Salad, Small, 4.00, 0.40, 3.60
+069, Chocolate Cake, Large, 11.00, 1.10, 9.90
+070, Chocolate Cake, Small, 6.00, 0.0, 6.00

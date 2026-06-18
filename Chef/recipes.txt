@@ -1,0 +1,5 @@
+R001,Burger,Beef patty:150g|Burger bun:1|Lettuce:20g|Tomato:30g|Cheese:20g|Pickles:10g|Mayonnaise:15ml|Ketchup:10ml|Salt:2g|Black pepper:2g,Mix beef,salt,and black pepper|Melt Cheese|Grill Bun,Main Course
+R002,Pizza,Flour:150g|Water:90ml|Yeast:3g|Salt:2g|Olive oil:5ml|Tomato sauce:1|salt:10g|cheese:80g|pepper:5g|,Mix flour,yeast,salt,oil,and water|Put Tomato sauce,cheese,salt,and pepper|Bake pizza,Main Course
+R003,Crispy Fries,Potatoes:200g|Oil:500ml|Salt:3g,Soak potato in cold water 30 minutes|First fry|Second fry|Toss with salt,Side Dishes
+R004,Vanilla Milkshake,Vanilla ice cream:200g|Whole milk:150ml|Whipped cream:30g|Vanilla extract:2ml,Blend ice cream|add milk,and vanilla|Top whipped cream,Beverages
+R005,New York Cheesecake,butter:25g|Cream cheese:80g|Sugar:20g|Egg:25g|Vanilla:1ml,Mix butter,cream cheese,sugar,egg,and vanilla|Bake 25 minutes, Desserts

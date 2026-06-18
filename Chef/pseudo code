@@ -1,0 +1,411 @@
+FUNCTION chef_entry()
+  WHILE TRUE DO
+    PRINT"\N===========Chef Menu==========="
+    PRINT "1.Manage Recipes"
+    PRINT "2.Check Inventory"
+    PRINT "3.Report Equipment Issues"
+    PRINT "0.Exit To Main Menu"
+
+    SET main_choice = INPUT("Enter your choice (0-3):").STRIP().LOWER()
+
+    IF main_choice=="1" THEN
+       CALL Manage Recipes()
+       BREAK
+    ELSEIF main_choice =="2" THEN
+       CALL Check Inventory()
+       BREAK
+    ELSEIF main_choice =="3" THEN
+       CALL Report Equipment Issues"
+       BREAK
+    ELSEIF main_choice =="0" THEN
+       BREAK
+    ELSE
+       PRINT "Invalid input, Please Re-Enter"
+    ENDIF
+  END WHILE
+END FUNCTION
+
+FUNCTION ManageRecipes
+WHILE True DO
+    PRINT "=== RECIPE MANAGEMENT ==="
+    PRINT "1.Add New Recipe"
+    PRINT "2.Update Recipe"
+    PRINT "3.Delete Recipe"
+    PRINT "4.View All Recipes"
+    PRINT "0.Exit to Main Menu"
+
+    GET user_choice
+
+    IF user_choice =="1" THEN
+       CALL Add New Recipe()
+       BREAK
+    ELSEIF user_choice =="2" THEN
+       CALL Update Recipe()
+       BREAK
+    ELSEIF user_choice =="3" THEN
+       CALL Delete Recipe()
+       BREAK
+    ELSEIF user_choice =="4" THEN
+       CALL View All Recipes()
+       BREAK
+    ELSEIF user_choice =="0" THEN
+       BREAK
+    ELSE
+       PRINT "Invalid input, Please Re-Enter"
+    ENDIF
+  END WHILE
+END FUNCTION
+
+FUNCTION Add New Recipe()
+BEGIN
+  PRINT "--- ADD NEW RECIPE ---"
+
+  // Get recipe name with validation
+  REPEAT
+    GET recipe_name
+    IF recipe_name IS EMPTY THEN
+        DISPLAY "Error: Recipe name cannot be empty!"
+   UNTIL recipe_name IS NOT EMPTY
+
+  //Generate unique ID
+  IF recipes.txt EXISTS THEN
+    FIND highest existing ID
+    SET new_id = "R" + (highest_id + 1 formatted as 3 digits)
+  ELSE
+    SET new_id = "R001"
+
+  // Get ingredients
+  SET ingredients = EMPTY LIST
+  REPEAT
+    GET ingredient_input
+    IF ingredient_input != "done" THEN
+        IF ":" NOT IN ingredient_input THEN
+            DISPLAY "Error: Use ':' to separate name and quantity!"
+        ELSE
+            ADD ingredient_input TO ingredients
+    ELSE IF ingredients IS EMPTY THEN
+        PRINT "Error: At least one ingredient required!"
+  UNTIL ingredient_input == "done" AND ingredients NOT EMPTY
+
+  //Get steps
+  SET steps = EMPTY LIST
+  REPEAT
+    GET step_input
+    IF step_input != "done" THEN
+        ADD step_input TO steps
+    ELSE IF steps IS EMPTY THEN
+        DISPLAY "Error: At least one step required!"
+  UNTIL step_input == "done" AND steps NOT EMPTY
+
+  //Save to file
+  APPEND new_id, recipe_name, ingredients, steps TO recipes.txt
+  DISPLAY "Recipe added successfully"
+END FUNCTION
+
+FUNCTION UpdateRecipe
+BEGIN
+    PRINT "--- UPDATE RECIPE ---"
+    SET recipes = CALL LoadRecipes()
+
+    IF recipes IS EMPTY THEN
+        DISPLAY "No recipes found!"
+        RETURN
+
+    // Display recipe list
+    FOR EACH recipe IN recipes WITH INDEX i DO
+        DISPLAY i+1, recipe.name, recipe.id
+
+    // Get user selection
+    REPEAT
+        GET selection
+        IF selection == 0 THEN RETURN
+        IF selection IN VALID RANGE THEN BREAK
+        DISPLAY "Invalid selection!"
+    UNTIL VALID SELECTION
+
+    // Get updated information
+    SET selected_recipe = recipes[selection-1]
+    DISPLAY "Current name:", selected_recipe.name
+    GET new_name OR KEEP original
+
+    DISPLAY "Current ingredients:"
+    FOR EACH ingredient IN selected_recipe.ingredients DO
+        DISPLAY ingredient
+
+    GET new_ingredients OR KEEP original
+
+    DISPLAY "Current steps:"
+    FOR EACH step IN selected_recipe.steps DO
+        DISPLAY step
+
+    GET new_steps OR KEEP original
+
+    // Update and save
+    UPDATE recipe IN recipes
+    SAVE ALL recipes TO recipes.txt
+    DISPLAY "Recipe updated successfully"
+END FUNCTION
+
+FUNCTION DeleteRecipe()
+BEGIN
+    PRINT "=== DELETE RECIPE ==="
+
+    // Display existing recipes
+    CALL DisplayRecipeList()
+
+    // Get recipe to delete
+    PRINT "Enter recipe name to delete (or'0' to cancel):"
+    GET recipe_name
+
+    IF recipe_name == "0" THEN
+        RETURN // User cancelled
+    ENDIF
+
+    // Verify recipe exists
+    IF NOT RecipeExists(recip_name) THEN
+        PRINT "Error: Recipe not found"
+        RETURN
+    ENDIF
+
+    // Confirm deletion
+    PRINT "Confirm delete '" + recipe_name + "'? (Y/N)"
+    GET confirmation
+
+    IF confirmation == "Y" THEN
+        // Perform deletion
+        CALL RemoveRecipeFromFile(recipe_name)
+        PRINT "Recipe deleted successfully"
+    ELSE
+        PRINT "Deletion cancelled"
+    ENDIF
+END FUNCTION
+
+FUNCTION ViewRecipes
+BEGIN
+    TRY
+        READ recipes.txt
+        FOR EACH recipe DO
+            DISPLAY recipe details with formatting
+    CATCH FileNotFound
+        DISPLAY "No recipes found!"
+END FUNCTION
+
+FUNCTION CheckInventory
+    WHILE True DO
+        PRINT"=== INVENTORY CHECK ==="
+        PRINT"1. View All Inventory"
+        PRINT"2. Check Specific Ingredient"
+        PRINT"3. Check Recipe Requirements"
+        PRINT"0. Return to Chef Menu"
+
+        GET user_choice
+
+        IF user_choice =="1" THEN
+           CALL View All Inventory()
+           BREAK
+        ELSEIF user_choice =="2" THEN
+           CALL Check Specific Ingredient()
+        ELSEIF user_choice =="3" THEN
+           CALL Delete Recipe()
+           BREAK
+        ELSEIF user_choice =="0" THEN
+           BREAK
+        ELSE
+           PRINT "Invalid input, Please Re-Enter"
+        ENDIF
+      END WHILE
+    END FUNCTION
+
+    FUNCTION View All Inventory()
+    BEGIN
+        PRINT "--- VIEW ALL INVENTORY ---"
+        PRINT "Current Inventory:"
+
+        // Assuming inventory is stored as a dictionary/map with ingredient:quantity pair
+
+        FOR EACH ingredient, quantity IN inventory DO
+            PRINT "- " + ingredient + ": " + quantity
+        END FOR
+
+        PRINT "----------------------------"
+        PRINT "Enter any key to continue..."
+        GET any_key
+    END FUNCTION
+
+    FUNCTION CheckSpecificIngredient()
+        PRINT "--- CHECK SPECIFIC INGREDIENT ---"
+        PRINT "Enter ingredient name:"
+        GET ingredient_name
+
+        IF inventory CONTAINS ingredient_name THEN
+            PRINT ingredient_name + " available: " + inventory[ingredient_name]
+        ELSE
+            PRINT ingredient_name + " not found in inventory"
+        ENDIF
+
+        PRINT "Enter any key to continue..."
+        GET any_key
+    END FUNCTION
+
+    FUNCTION CheckRecipeRequirements()
+        PRINT "--- CHECK RECIPE REQUIREMENTS ---"
+        PRINT "Enter recipe name:"
+        GET recipe_name
+
+        // Assuming recipes are stored with their required ingredients
+        IF recipes CONTAINS recipe_name THEN
+            PRINT "Ingredients needed for " + recipe_name + ":"
+            FOR REACH ingredient, quantity IN recipes[recipe_name].ingredients DO
+                PRINT "- " + ingredient + ": " + quantity
+                IF inventory CONTAINS ingredient THEN
+                    IF inventory[ingredient] >= quantity THEN
+                        PRINT "ENOUGH IN STOCK"
+                    ELSE
+                        PRINT "NOT ENOUGH (need" + (quantity - inventory[ingredient]) + "more)"
+                    ENDIF
+                ELSE
+                    PRINT "Not available in inventory"
+                ENDIF
+            END FOR
+        ELSE
+            PRINT "Recipe not found"
+        ENDIF
+
+        PRINT "Enter any key to continue..."
+        GET any_key
+    END FUNCTION
+
+
+
+FUNCTION ReportEquipment
+BEGIN
+    // Similar menu structure with equipment-specific options
+END FUNCTION
+
+FUNCTION LoadRecipes RETURNS list
+BEGIN
+    TRY
+        OPEN recipes.txt
+        RETURN parsed recipe data
+    CATCH FileNotFound
+        RETURN empty list
+END FUNCTION
+
+FUNCTION report_equipment()
+    WHILE True DO
+        PRINT "\n===EQUIPMENT REPORT MENU==="
+        PRINT "1. View All Equipment"
+        PRINT "2. Check Specific Equipment"
+        PRINT "3. Check Maintenance Status"
+        PRINT "0. Return to Main Menu"
+
+        GET choice FROM USER "Enter your choice (0-3): "
+
+        IF choice == "1" THEN
+            CALL view_all_equipment()
+        ELSE IF choice == "2" THEN
+            CALL check_specific_equipment()
+        ELSE IF choice == "3" THEN
+            CALL check_maintenance_status()
+        ELSE IF choice == "0" THEN
+            BREAK
+        ELSE
+            PRINT "Invalid input. Please enter 0-3."
+        END IF
+    END WHILE
+END FUNCTION
+
+FUNCTION view_all_equipment()
+    TRY
+        OPEN "equipment.txt" FOR READING AS file
+        PRINT "\n--- CURRENT EQUIPMENT INVENTORY ---"
+        PRINT FORMATTED HEADER "ID", "Name", "Status", "Last Maintenance"
+        PRINT SEPARATOR LINE
+
+        FOR EACH line IN file DO
+            SPLIT line INTO eq_id, name, status, last_maintenance BY ","
+            PRINT FORMATTED eq_id, name, status, last_maintenance
+        END FOR
+
+        CLOSE file
+    CATCH FileNotFoundError
+        PRINT "Equipment file not found! Contact administrator."
+    END TRY
+END FUNCTION
+
+FUNCTION check_specific_equipment()
+    GET equipment_name FROM USER "Enter equipment name or ID to check: "
+    CONVERT equipment_name TO LOWERCASE
+    TRIM equipment_name
+
+    TRY
+        OPEN "equipment.txt" FOR READING AS file
+        SET found TO False
+
+        FOR EACH line IN file DO
+            SPLIT line INTO eq_id, name, status, last_maintenance BY ","
+
+            IF equipment_name IN LOWERCASE(name) OR equipment_name == LOWERCASE(eq_id) THEN
+                PRINT "\nEquipment Details:"
+                PRINT "ID: " + eq_id
+                PRINT "Name: " + name
+                PRINT "Status: " + status
+                PRINT "Last Maintenance: " + last_maintenance
+                SET found TO True
+                BREAK
+            END IF
+        END FOR
+
+        IF NOT found THEN
+            PRINT "Equipment '" + equipment_name + "' not found in inventory"
+        END IF
+
+        CLOSE file
+    CATCH FileNotFoundError
+        PRINT "Equipment file not found! Contact administrator."
+    END TRY
+END FUNCTION
+
+FUNCTION check_maintenance_status()
+    TRY
+        OPEN "equipment.txt" FOR READING AS file
+        CREATE due_for_maintenance AS EMPTY LIST
+        CREATE maintenance_required AS EMPTY LIST
+
+        FOR EACH line IN file DO
+            SPLIT line INTO eq_id, name, status, last_maintenance BY ","
+
+            IF LOWERCASE(status) == "maintenance required" THEN
+                ADD name + " (" + eq_id + ")" TO maintenance_required
+            ELSE IF LOWERCASE(status) == "operational" THEN
+                ADD name + " (" + eq_id + ") - Last maintained: " + last_maintenance TO due_for_maintenance
+            END IF
+        END FOR
+
+        IF maintenance_required NOT EMPTY OR due_for_maintenance NOT EMPTY THEN
+            PRINT "\n--- MAINTENANCE REPORT ---"
+
+            IF maintenance_required NOT EMPTY THEN
+                PRINT "\nEQUIPMENT REQUIRING MAINTENANCE:"
+                FOR EACH item IN maintenance_required DO
+                    PRINT "- " + item
+                END FOR
+            END IF
+
+            IF due_for_maintenance NOT EMPTY THEN
+                PRINT "\nEQUIPMENT DUE FOR MAINTENANCE:"
+                FOR EACH item IN due_for_maintenance DO
+                    PRINT "- " + item
+                END FOR
+            END IF
+        ELSE
+            PRINT "\nAll equipment is in good condition with no maintenance required."
+        END IF
+
+        CLOSE file
+    CATCH FileNotFoundError
+        PRINT "Equipment file not found! Contact administrator."
+    END TRY
+END FUNCTION
+
+END PROGRAM

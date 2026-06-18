@@ -1,0 +1,7 @@
+0001|Dine-in|2 Large Burger, 1 Small Pasta|2025-05-12 15:11:34|45.00|Jay|001|None|Ready
+0002|Dine-in|200 Large Nachos|2025-05-13 15:11:35|1800.00|Billy|002|None|Paid
+0003|Dine-in|200 Large Soup|2025-05-14 15:11:35|1260.00|Fey|003|None|Paid
+0004|Dine-in|3 Large Bread Rolls, 3 Small Nachos, 3 Small Curry Rice|2025-05-25 15:53:13|64.80|guest|004|None|Preparing
+0005|Dine-in|2 Small Mashed Potatoes|2025-05-25 15:56:16|9.00|guest|005|None|Preparing
+0006|Dine-in|2 Large Bread Rolls, 3 Small Bread Rolls|2025-05-27 13:46:04|17.10|guest|009|None|Preparing
+0007|Dine-in|2 Large Bread Rolls|2025-05-27 14:48:18|9.00|guest|003|None|Cancelled

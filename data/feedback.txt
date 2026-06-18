@@ -1,0 +1,4 @@
+Burger|Large|5|Nicely done!|2025-05-13
+Pizza|Small|3|Average, could use a little less cheese|2025-05-13
+Pasta|Small|1|Horrendously dry, never ordering this again|2025-05-14
+Chocolate Cake|Large|5|Perfect!|2025-06-28

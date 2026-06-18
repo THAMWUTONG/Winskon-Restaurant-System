@@ -1,0 +1,15 @@
+BL001,Blender,Operational,2023-11-15,Kitchen A
+MX002,Mixer,Maintenance Required,2023-09-10,Kitchen B
+OV003,Convection Oven,Operational,2023-12-01,Kitchen A
+FR004,Deep Fryer,Operational,2023-10-20,Kitchen B
+GR005,Food Processor,Operational,2023-11-05,Kitchen C
+ST006,Stand Mixer,Operational,2023-10-30,Kitchen A
+PS007,Pizza Stone,Operational,2023-09-25,Kitchen B
+BG008,Burger Press,Operational,2023-12-05,Kitchen A
+TM009,Thermometer,Operational,2023-11-18,Kitchen C
+SP010,Spatula Set,Operational,2023-12-10,Kitchen A
+KN011,Knife Set,Operational,2023-11-22,Kitchen B
+BS012,Baking Sheets,Operational,2023-10-15,Kitchen A
+CS013,Cheesecake Springform,Operational,2023-11-30,Kitchen C
+MS014,Milkshake Machine,Operational,2023-12-08,Kitchen B
+ZC015,Zester/Citrus Grater,Operational,2023-11-12,Kitchen C
